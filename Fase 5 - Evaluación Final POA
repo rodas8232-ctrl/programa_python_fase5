@@ -1,0 +1,50 @@
+#Alejandro Rodas 1053854086
+# (213022A_2201)
+# codigo fuente: autoria propia   
+
+
+def clasificar_compromiso(duracion, clics):
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+sesiones_clientes = [
+    [101, 200, 10],  # Cumple Alto (>180 y >8)
+    [102, 45, 5],    # Cumple Bajo (<60 o <3)
+    [103, 120, 6],   # Cumple Medio (Demas casos)
+    [104, 300, 2],    # Cumple Bajo (<60 o <3 por los clics)
+    [105, 190, 9]    # Cumple Alto (>180 y >8)
+]
+    
+
+TOTAL_SESIONES = 5
+
+print(f"--- Registro de {TOTAL_SESIONES} Sesiones de Clientes ---")
+
+for i in range(TOTAL_SESIONES):
+    print(f"\nDatos para la sesion #{i + 1}:")
+    
+    id_cliente = input("Ingrese el ID del Cliente: ")
+    duracion = int(input("Ingrese la Duracion (en segundos): "))
+    clics = int(input("Ingrese los Eventos de Clics: "))
+    
+
+    sesiones_clientes.append([id_cliente, duracion, clics])
+
+print("\n====================================")
+print("   INFORME DE COMPROMISO DE CLIENTES")
+print("====================================")
+print(f"{'ID Cliente':<15}{'Clasificacion Final':<20}")
+print("------------------------------------")
+
+for sesion in sesiones_clientes:
+    id_cliente = sesion[0]
+    duracion = sesion[1]
+    clics = sesion[2]
+    
+    resultado = clasificar_compromiso(duracion, clics)
+    print(f"{id_cliente:<15}{resultado:<20}")
+
+print("====================================")
