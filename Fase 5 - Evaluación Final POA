@@ -10,15 +10,8 @@ def clasificar_compromiso(duracion, clics):
         return "Bajo"
     else:
         return "Medio"
-sesiones_clientes = [
-    [101, 200, 10],  # Cumple Alto (>180 y >8)
-    [102, 45, 5],    # Cumple Bajo (<60 o <3)
-    [103, 120, 6],   # Cumple Medio (Demas casos)
-    [104, 300, 2],    # Cumple Bajo (<60 o <3 por los clics)
-    [105, 190, 9]    # Cumple Alto (>180 y >8)
-]
+sesiones_clientes = []
     
-
 TOTAL_SESIONES = 5
 
 print(f"--- Registro de {TOTAL_SESIONES} Sesiones de Clientes ---")
